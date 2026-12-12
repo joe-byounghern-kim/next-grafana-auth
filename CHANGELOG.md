@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.2.0 - 2026-12-12
 
 ### Fixed
 
@@ -10,6 +10,9 @@
 - Propagate incoming request cancellation to upstream fetches and buffered
   response-body reads. Client cancellations return 499 instead of 504, while
   the existing response-header timeout still returns 504 (#109).
+- Reset iframe loading state when dashboard or loading options change, and detect
+  same-origin HTTP/JSON error responses without treating inaccessible cross-origin
+  documents as errors. Preserve timeout/error callbacks and loading transitions (#122).
 
 ### Maintenance
 
@@ -23,9 +26,11 @@
   dependency range to clear critical Windows command/argument injection
   advisories (GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh,
   GHSA-w3gc-668g-rf8f).
-- Runtime source, public exports, consumer peer ranges, and Grafana stack
-  configuration are unchanged. Applications must patch their own Next.js
-  dependencies.
+- This maintenance refresh leaves runtime source, public exports, consumer peer
+  ranges, and Grafana stack configuration unchanged. Applications must patch
+  their own Next.js dependencies.
+- Prepare 1.2.0 metadata and refresh the four applications' local-package lock
+  metadata without changing their application versions.
 
 ## 1.1.2 - 2026-10-15
 
