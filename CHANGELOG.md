@@ -19,6 +19,10 @@
 - Refresh root tooling within existing ranges to clear high-severity undici and
   Vite advisories: undici 8.12.4, Vite 8.3.8, and Vitest 4.1.12 with its pinned
   V8 coverage provider.
+- Refresh the root tooling lockfile's cross-spawn to 7.1.2 within its existing
+  dependency range to clear critical Windows command/argument injection
+  advisories (GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh,
+  GHSA-w3gc-668g-rf8f).
 - Runtime source, public exports, consumer peer ranges, and Grafana stack
   configuration are unchanged. Applications must patch their own Next.js
   dependencies.
